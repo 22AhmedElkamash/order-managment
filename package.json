@@ -1,0 +1,87 @@
+{
+  "name": "order-management-system",
+  "version": "1.0.0",
+  "description": "نظام إدارة الطلبات والراسلين والمندوبين",
+  "author": "Order Management",
+  "main": "electron.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "build-react": "react-scripts build",
+    "vercel-build": "react-scripts build",
+    "electron": "electron .",
+    "electron-dev": "set NODE_ENV=development && electron .",
+    "dist": "npm run build-react && electron-builder",
+    "dist-win": "npm run build-react && electron-builder --win",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "axios": "^1.3.4",
+    "cors": "^2.8.5",
+    "date-fns": "^2.29.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.2",
+    "html2canvas": "^1.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.1",
+    "react-scripts": "5.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.ordermanagement.app",
+    "productName": "نظام إدارة الطلبات",
+    "directories": {
+      "output": "dist"
+    },
+    "extraMetadata": {
+      "main": "electron.js"
+    },
+    "files": [
+      "build/index.html",
+      "build/static/**/*",
+      "build/asset-manifest.json",
+      "electron.js",
+      "preload.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/logo.jpg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
+
+
